@@ -1,0 +1,177 @@
+{
+  "info": {
+    "name": "Travel Planner API",
+    "_postman_id": "9db05910-7f52-43ee-a59c-111111111111",
+    "description": "Collection for Travel Planner FastAPI app.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Project",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "{{username}}", "type": "string" },
+            { "key": "password", "value": "{{password}}", "type": "string" }
+          ]
+        },
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Italy Trip\",\n  \"desc\": \"Spring journey\",\n  \"start_date\": \"2026-05-01\",\n  \"places\": [\n    {\n      \"external_id\": \"6\",\n      \"notes\": \"Visit first\",\n      \"is_visited\": false\n    }\n  ]\n}"
+        },
+        "url": "{{baseUrl}}/projects"
+      }
+    },
+    {
+      "name": "List Projects",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "{{username}}", "type": "string" },
+            { "key": "password", "value": "{{password}}", "type": "string" }
+          ]
+        },
+        "method": "GET",
+        "url": "{{baseUrl}}/projects?skip=0&limit=20&is_completed=false&q=Trip"
+      }
+    },
+    {
+      "name": "Get Project",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "{{username}}", "type": "string" },
+            { "key": "password", "value": "{{password}}", "type": "string" }
+          ]
+        },
+        "method": "GET",
+        "url": "{{baseUrl}}/projects/{{projectId}}"
+      }
+    },
+    {
+      "name": "Update Project",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "{{username}}", "type": "string" },
+            { "key": "password", "value": "{{password}}", "type": "string" }
+          ]
+        },
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Italy Trip Updated\"\n}"
+        },
+        "url": "{{baseUrl}}/projects/{{projectId}}"
+      }
+    },
+    {
+      "name": "Delete Project",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "{{username}}", "type": "string" },
+            { "key": "password", "value": "{{password}}", "type": "string" }
+          ]
+        },
+        "method": "DELETE",
+        "url": "{{baseUrl}}/projects/{{projectId}}"
+      }
+    },
+    {
+      "name": "Add Place",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "{{username}}", "type": "string" },
+            { "key": "password", "value": "{{password}}", "type": "string" }
+          ]
+        },
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"external_id\": \"7\",\n  \"notes\": \"Second place\",\n  \"is_visited\": false\n}"
+        },
+        "url": "{{baseUrl}}/projects/{{projectId}}/places"
+      }
+    },
+    {
+      "name": "List Places",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "{{username}}", "type": "string" },
+            { "key": "password", "value": "{{password}}", "type": "string" }
+          ]
+        },
+        "method": "GET",
+        "url": "{{baseUrl}}/projects/{{projectId}}/places?skip=0&limit=20&is_visited=false"
+      }
+    },
+    {
+      "name": "Get Place",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "{{username}}", "type": "string" },
+            { "key": "password", "value": "{{password}}", "type": "string" }
+          ]
+        },
+        "method": "GET",
+        "url": "{{baseUrl}}/projects/{{projectId}}/places/{{placeId}}"
+      }
+    },
+    {
+      "name": "Update Place",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "{{username}}", "type": "string" },
+            { "key": "password", "value": "{{password}}", "type": "string" }
+          ]
+        },
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"notes\": \"Visited today\",\n  \"is_visited\": true\n}"
+        },
+        "url": "{{baseUrl}}/projects/{{projectId}}/places/{{placeId}}"
+      }
+    },
+    {
+      "name": "Delete Place",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "{{username}}", "type": "string" },
+            { "key": "password", "value": "{{password}}", "type": "string" }
+          ]
+        },
+        "method": "DELETE",
+        "url": "{{baseUrl}}/projects/{{projectId}}/places/{{placeId}}"
+      }
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000" },
+    { "key": "username", "value": "admin" },
+    { "key": "password", "value": "admin" },
+    { "key": "projectId", "value": "1" },
+    { "key": "placeId", "value": "1" }
+  ]
+}

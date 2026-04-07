@@ -1,0 +1,11 @@
+services:
+  api:
+    build: .
+    container_name: travel-planner-api
+    ports:
+      - "8000:8000"
+    environment:
+      TRAVEL_API_USER: admin
+      TRAVEL_API_PASSWORD: admin
+    volumes:
+      - ./app.db:/app/app.db
